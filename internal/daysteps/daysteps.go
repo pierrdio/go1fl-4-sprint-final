@@ -36,7 +36,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 	timeDuration, err := time.ParseDuration(dataSlice[1])
 
 	if err != nil {
-		return 0, 0, err
+		return 0, 0, fmt.Errorf("invalid steps format: %w", err)
 	}
 
 	if timeDuration <= 0 {
